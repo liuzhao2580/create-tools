@@ -10,7 +10,7 @@ export const studioTheme: ThemeConfig = {
     colorFillAlter: '#f3f9fc', colorFillSecondary: '#e9f3f8',
     borderRadius: 8, fontSize: 16, fontSizeSM: 14, fontSizeLG: 18,
     controlHeight: 42, controlHeightSM: 34, controlHeightLG: 48,
-    fontFamily: 'StudioPingFang, "PingFang SC", sans-serif',
+    fontFamily: 'var(--studio-ui-font)',
   },
   components: {
     Card: { headerFontSize: 18 },

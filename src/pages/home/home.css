@@ -26,7 +26,7 @@
 @media(prefers-reduced-motion:reduce){.hub-tool{transition:none}.hub-tool:hover{transform:none}}
 
 /* Public-facing product homepage, independent of the editor shell. */
-.product-site{background:#fff;color:#242334;font-family:StudioPingFang,sans-serif;min-width:1000px}
+.product-site{background:#fff;color:#242334;font-family:var(--studio-ui-font);min-width:1000px}
 .site-header{height:80px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #efedf2;background:#fff}
 .site-brand{font-size:23px;font-weight:700;color:#262338;letter-spacing:-.5px;display:flex;align-items:center;gap:20px}
 .site-brand span{font-size:12px;color:#7a7586;font-weight:400;letter-spacing:1px}
@@ -36,7 +36,7 @@
 .product-site .site-primary:hover{background:#5632bb;transform:translateY(-2px)}
 .site-hero{display:grid;grid-template-columns:1fr 1fr;min-height:630px;padding:62px 7% 50px;background:linear-gradient(115deg,#f9f6ff 0%,#f5effc 48%,#fcefe9 100%);overflow:hidden;align-items:center;gap:25px}
 .site-eyebrow{font-size:12px;letter-spacing:2px;color:#777184}
-.site-hero h1{font-family:StudioPingFang,sans-serif;font-size:clamp(44px,4.5vw,68px);line-height:1.2;letter-spacing:-2px;margin:22px 0;font-weight:700}
+.site-hero h1{font-family:var(--studio-ui-font);font-size:clamp(44px,4.5vw,68px);line-height:1.2;letter-spacing:-2px;margin:22px 0;font-weight:700}
 .site-hero h1 span{color:#6943d1}.site-hero-copy>p{font-size:17px;line-height:1.9;color:#706979;margin:0 0 30px}
 .site-text-action{display:block;font-size:13px;color:#746984;margin-top:20px}
 .site-showcase{height:490px;position:relative}
