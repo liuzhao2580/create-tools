@@ -54,23 +54,28 @@ export function useVoiceStudio(route: string) {
   const limit = support?.maxTextChars ?? 5000
   const validation = text.trim() ? validateText(text, limit) : null
   const settingsRoute = route === '/settings'
+  const voiceRoute = route === '/voice'
+  const usesModelSettings = voiceRoute || settingsRoute
 
   useEffect(() => {
+    if (!voiceRoute) return
     const abort = new AbortController()
     fetch(new URL('api/edge/health', document.baseURI), { signal: abort.signal }).then(async response => {
       if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) throw new Error('微软音色需要本地语音服务，请通过 npm run dev 或 npm run preview 打开。')
       const info = await response.json()
       if (!info.ready) throw new Error(info.error || '语音服务不可用')
+      if (!abort.signal.aborted) setServiceError('')
     }).catch(reason => { if (!abort.signal.aborted) setServiceError(errorMessage(reason)) })
     return () => abort.abort()
-  }, [])
+  }, [voiceRoute])
 
   useEffect(() => {
+    if (!usesModelSettings) return
     let active = true
     voiceEngine.inspectSupport().then((info) => { if (active) setSupport(info) }).catch((reason) => { if (active) setError(errorMessage(reason)) })
     navigator.storage?.estimate().then((estimate) => { if (active) setStorage(estimate) }).catch(() => {})
     return () => { active = false }
-  }, [])
+  }, [usesModelSettings])
 
   useEffect(() => {
     setDraftSaved(false)
