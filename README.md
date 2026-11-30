@@ -60,7 +60,7 @@ F5 配音计算在浏览器 Worker 内进行；微软音色需要保留本机语
 
 验收音色后，将项目推送到自己的 GitHub 仓库。在 Settings → Pages 中，将 Source 设为 GitHub Actions。仓库已有 `.github/workflows/pages.yml`，会运行测试和构建，再发布 `dist`。使用相对资源路径和 hash 导航，兼容 `用户名.github.io/仓库名/`。
 
-Qwen 实验的同源 service worker 用于静态站点跨源隔离；首访可能刷新一次。它不缓存网页或上传内容。该机制仍需在实际 Pages 域名复核，不能用本地预览替代上线验收。
+当前网页使用单线程 F5 运行时。旧版跨源隔离 service worker 会在浏览器检查更新时自动注销，封面编辑和其他工具可直接打开。
 
 ## 增加新工具
 
